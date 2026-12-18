@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Accept; unique event_id; valid timestamps,"{'accepted': True, 'rows': 160, 'duplicate_event_ids': 0, 'invalid_timestamps': 0, 'reason': 'Validation completed.'}",PASS,Console output and working_output.csv
+T02,Missing or empty input,Reject empty input,"{'accepted': False, 'reason': 'Input is empty; no records to profile.'}",PASS,Empty-input guard result
+T03,Duplicate event_id,Reject duplicate key,"{'accepted': False, 'rows': 160, 'duplicate_event_ids': 1, 'invalid_timestamps': 0, 'reason': 'Validation completed.'}",PASS,Test-only duplicate copy result

@@ -1,0 +1,20 @@
+RETAIL ETL TASK 01 — VALIDATION EVIDENCE
+Run date: 2026-12-18
+Input: practice-data.csv (supplied synthetic practice input)
+
+T01 Normal input
+Expected: accept 160 rows; no duplicate event_id; no invalid timestamps.
+Observed: accepted=True; rows=160; duplicate_event_ids=0; invalid_timestamps=0.
+Result: PASS.
+
+T02 Empty input
+Expected: reject empty input.
+Observed: accepted=False; reason=Input is empty; no records to profile..
+Result: PASS.
+
+T03 Duplicate event_id
+Expected: reject dataset containing duplicate event_id.
+Observed: accepted=False; duplicate_event_ids=1.
+Result: PASS.
+
+The empty and duplicate cases use test-only in-memory copies; the supplied original input is unchanged.
