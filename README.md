@@ -1,38 +1,66 @@
-# Retail ETL (Simulated) — Task 01: Profile Source Data
+# Retail ETL – Source Data Profiling
 
-## Purpose
-Profile the supplied synthetic retail practice dataset, focusing on `event_id` key uniqueness and `updated_at` timestamps.
+**SWYNEX Data Engineering Internship | Task 01**
 
-## Files
-- `practice-data.csv` — original supplied input (unchanged).
-- `data-dictionary.csv` — supplied field definitions.
-- `working_output.csv` — separate working copy; source values and field names preserved.
-- `profile-report.docx` — profiling findings, assumptions, decisions and limitations.
-- `validation-results.csv` — three validation cases with expected and observed results.
-- `profile_source_data.py` — reproducible Python/Pandas workflow.
-- `submission-checklist.pdf`, `task-brief.pdf`, `learning-guide.pdf` — supplied task references.
+## Project Overview
+This project focuses on profiling a simulated retail dataset using Python and Pandas. The objective is to examine data quality, event key uniqueness, and timestamp validity.
 
-## Setup and run
-1. Install Python 3 and pandas: `python -m pip install pandas`
-2. Keep `profile_source_data.py` and `practice-data.csv` in the same folder.
-3. Run: `python profile_source_data.py`
-4. The script writes `working_output.csv` and `validation-results.csv`.
+## Technologies Used
+- Python 3.14
+- Pandas 3.1.2
+- CSV
+- GitHub
 
-## Assumptions and decisions
-- `event_id` is treated as the primary event key because the task explicitly asks for key uniqueness.
-- `order_id` is also profiled for uniqueness, but no separate business rule about order reuse was supplied.
-- `event_id` and `order_id` remain text identifiers; they are not converted to numbers.
-- `updated_at` is interpreted as an ISO-8601 timestamp. The `Z` suffix indicates UTC.
-- `amount` is retained as supplied. No currency or unit was specified in the data dictionary.
-- Region and status values are profiled as observed; no authoritative allowed-value list was supplied.
-- The working output is a copy because no data-quality defects requiring correction were found. No missing values are filled and no records are deleted.
+## Dataset Overview
+- Total Records: 160
+- Total Columns: 6
+- Missing Values: 0
+- Duplicate Rows: 0
+- Unique Event IDs: 160
+- Invalid Timestamps: 0
 
-## Validation
-- T01: Normal dataset — accepted when event IDs are unique and timestamps parse.
-- T02: Empty dataset — rejected with an explicit empty-input message.
-- T03: Duplicate event ID — rejected using a test-only copy. The original file is not changed.
+## Key Activities
+1. Source data inspection
+2. Event ID and Order ID uniqueness checks
+3. Timestamp validation
+4. Missing value analysis
+5. Dataset profiling
+6. Validation testing
 
-## Limitations
-- This is a small synthetic practice dataset, not production retail data.
-- The supplied dictionary does not define currency, valid amount bounds, allowed region/status enumerations, or whether order IDs must be globally unique in a real system.
-- Validation tests demonstrate the stated task constraints only; they do not establish broader business correctness.
+## Validation Results
+
+| Test Case | Result |
+|---|---|
+| Normal Input | PASS |
+| Empty Input | PASS |
+| Duplicate Event ID | PASS |
+
+## Project Files
+- `profile_source_data.py` – Python profiling script
+- `practice-data.csv` – Original practice dataset
+- `working_output.csv` – Working output
+- `data-dictionary.csv` – Dataset field definitions
+- `validation-results.csv` – Validation test results
+- `validation-evidence.txt` – Validation evidence
+- `profile-report.docx` – Final profile report
+
+## How to Run
+
+Install Pandas:
+
+```bash
+python -m pip install pandas
+```
+
+Run the script:
+
+```bash
+python profile_source_data.py
+```
+
+On systems using the Python launcher, use `py -3.14` before the commands.
+
+## Conclusion
+The profiling process confirmed that all 160 event IDs are unique and all timestamps are valid. Three validation test cases passed successfully.
+
+**Note:** This is a simulated educational project using supplied practice data.
